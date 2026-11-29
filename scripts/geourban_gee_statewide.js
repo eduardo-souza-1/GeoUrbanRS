@@ -13,7 +13,7 @@ var domain=all.mask().reduce(ee.Reducer.min())
 var area=ee.Image.pixelArea().divide(10000);
 var seen=source.select('classification_1985').eq(24);
 var metrics=ee.Image([]);
-var origins=[3,4,5,6,9,11,12,13,14,15,18,19,20,21,22,23,25,26,29,30,31,32,33,35,36,39,40,41,46,47,48,49,50,62];
+var origins=[3, 4, 5, 6, 7, 9, 11, 12, 15, 20, 21, 23, 25, 29, 30, 31, 32, 33, 35, 39, 40, 41, 46, 47, 48, 49, 50, 62, 75, 77, 84, 91];
 // Une même domain anual: evita converter ausência de dados em expansão.
 for(var year=1985;year<=2025;year++){
   var current=source.select('classification_'+year);
@@ -41,8 +41,16 @@ result=result.map(function(f){return f.setGeometry(null);});
 Export.table.toDrive({collection:result,description:'GeoUrban_RS_urban_series_col11',fileFormat:'CSV'});
 // Conferência independente sobre união: não apenas soma da tabela municipal.
 var state=ee.FeatureCollection([ee.Feature(regions.geometry(),{scope:'RS_union'})]);
-var totals=metrics.reduceRegions({collection:state,reducer:ee.Reducer.sum(),crs:crs,scale:30,tileScale:4,maxPixelsPerRegion:1e10});
-Export.table.toDrive({collection:totals.map(function(f){return f.setGeometry(null);}),description:'GeoUrban_RS_reconciliation_col11',fileFormat:'CSV'});
+// Uma linha por ano, no máximo quatro bandas por redução.
+// Evita reunir 162 bandas em uma única redução estadual.
+var checks=[];
+for(var checkYear=1985;checkYear<=2025;checkYear++){
+ var names=['urban_'+checkYear];
+ if(checkYear>1985) names=names.concat(['entry_'+checkYear,'exit_'+checkYear,'first_'+checkYear]);
+ var check=metrics.select(names).reduceRegions({collection:state,reducer:ee.Reducer.sum(),crs:crs,scale:30,tileScale:16,maxPixelsPerRegion:1e10});
+ checks.push(check.map((function(y){return function(f){return f.set('year',y).setGeometry(null);};})(checkYear)));
+}
+Export.table.toDrive({collection:ee.FeatureCollection(checks).flatten(),description:'GeoUrban_RS_check_by_year',fileFormat:'CSV'});
 // Origens da primeira conversão, agregadas em 1986–2025 (ano anterior imediato).
 var priorOrigins=ee.Image([]);
 seen=source.select('classification_1985').eq(24);

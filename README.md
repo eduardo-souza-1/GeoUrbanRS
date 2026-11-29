@@ -73,3 +73,17 @@ Documentos operacionais e o código legado GeoFlood são preservados no workspac
 Projeto MapBiomas — Coleção 11 da Série Anual de Mapas de Cobertura e Uso da Terra do Brasil, acesso em 11/11/2026: https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/cobertura-30m/cobertura/ . A planilha autoriza uso público e gratuito mediante referência. Links e hashes em reports/geourban_w001/sources_manifest.json.
 
 IBGE — Malha Municipal Digital 2024, RS, SIRGAS 2000: https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2024/UFs/RS/ . Datas e classes referem-se às versões registradas, não a uma verdade perfeita sobre ocupação física.
+
+## Explorador interativo local
+
+Abra `explorer/index.html` no navegador, ou execute:
+
+```powershell
+python -m http.server 8768 --bind 127.0.0.1 --directory explorer
+```
+
+Acesse http://127.0.0.1:8768. Os dados de exibição já acompanham o explorador: 497 municípios, oito regiões intermediárias e 41 anos. Filtros atualizam mapa, série, ranking e resumo. Há comparação municipal entre 1985 e o ano escolhido, reprodução temporal e origens acumuladas de 1986–2025. As origens não variam com o filtro de ano. Os mapas mostram totais municipais, não a posição dos pixels urbanizados. A comparação por pixels fica para uma próxima etapa.
+
+Os totais da tela excluem as duas áreas operacionais de lagoas, diferindo da soma estadual que as inclui. Imagens de contexto foram removidas para manter o foco na análise. O explorador funciona sem serviços de mapas externos.
+
+Para reconstruir os dados de exibição, coloque as exportações `GeoUrban_RS_series_v2.csv` e `GeoUrban_RS_origins_v4.csv`, a legenda oficial e a malha IBGE na pasta de dados utilizada pelo pipeline e execute `python -m src.build_explorer`. Os arquivos brutos continuam fora do Git.
