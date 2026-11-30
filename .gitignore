@@ -40,3 +40,8 @@ build/
 Thumbs.db
 .idea/
 .vscode/
+
+# Private presentation validation workspaces
+.chart-data-*/
+.presentation-finalize-*/
+.codex-finalizer/

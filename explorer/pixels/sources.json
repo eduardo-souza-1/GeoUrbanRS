@@ -1,0 +1,43 @@
+{
+  "sources": [
+    {
+      "file": "GeoUrban_RS_urban_display_1985_2025-0000000000-0000000000.tif",
+      "sha256": "a59daca28f8ee2a3799136af5ef0a6eb41499a142a4a82f8d0132cc2febf11a3"
+    },
+    {
+      "file": "GeoUrban_RS_urban_display_1985_2025-0000000000-0000010240.tif",
+      "sha256": "5885307d361e41540e595f43e359aa7b971a6be5613f75e6d6b2941fee8f98df"
+    },
+    {
+      "file": "GeoUrban_RS_urban_display_1985_2025-0000000000-0000020480.tif",
+      "sha256": "0203614c075a7dc2d6909196d3c9e9dd64a03dfdd31030af4646ac60f176715d"
+    },
+    {
+      "file": "GeoUrban_RS_urban_display_1985_2025-0000010240-0000000000.tif",
+      "sha256": "58ca7d1030fd594723e87cd48c006f60a6dc4c9589facd45720d05d5950d50fe"
+    },
+    {
+      "file": "GeoUrban_RS_urban_display_1985_2025-0000010240-0000010240.tif",
+      "sha256": "be12e79573c598afb7c5693f215bafe8c0488881093ac5d22ba3ba8e9cbf833a"
+    },
+    {
+      "file": "GeoUrban_RS_urban_display_1985_2025-0000010240-0000020480.tif",
+      "sha256": "668d518a180e392f4534da7211d3cf6d126e7f832b7095797a97ee4742cfdb25"
+    },
+    {
+      "file": "GeoUrban_RS_urban_display_1985_2025-0000020480-0000000000.tif",
+      "sha256": "a78644dd6432cb4780abeb2130b4f2f848d2fbaa35157afd849f0c4c11f582a2"
+    },
+    {
+      "file": "GeoUrban_RS_urban_display_1985_2025-0000020480-0000010240.tif",
+      "sha256": "78c650fa0ad23a9f95e754322cd7402ff412cc642cb655d1186d5b644f5d5c10"
+    },
+    {
+      "file": "GeoUrban_RS_urban_display_1985_2025-0000020480-0000020480.tif",
+      "sha256": "171161d11e60d72bbaf8053360b8c89ca9e398bbf3b4f507ba045cced1fab409"
+    }
+  ],
+  "municipalities": 497,
+  "complete_statewide": true,
+  "method": "Pixel centers, 30 m, common 41-year domain; display only."
+}
