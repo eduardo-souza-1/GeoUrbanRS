@@ -2,17 +2,19 @@
 
 Como a expansão urbana transformou coberturas não urbanas no Rio Grande do Sul entre 1985 e 2025?
 
-**Estado:** pipeline tabular e piloto raster anual validados. Porto Alegre completa foi processada com limites IBGE 2024; as exportações estaduais foram submetidas e ainda precisam ser concluídas e verificadas. O MVP estadual está em desenvolvimento.
+[Abrir o explorador](https://eduardo-souza-1.github.io/GeoUrbanRS/)
 
-## Primeiro resultado
+Explorador de expansão urbana com filtros por ano, região e município. Inclui séries, rankings, origens das áreas urbanizadas e 20.377 mapas de detalhe para os 497 municípios, de 1985 a 2025. Projeto desenvolvido no contexto do Space Tech Bootcamp do Future Tech Leaders Brasil.
 
-A área classificada como urbana nas tabelas oficiais passa de **146.402,52 ha (1985)** para **288.351,54 ha (2025)**: crescimento líquido de **141.949,02 ha (96,96%)**. Esse valor não é igual ao total bruto convertido: entradas e saídas da classe urbana são contabilizadas separadamente.
+## Resultado principal
 
-[41 anos de área urbana](reports/geourban_w001/rs_urban_series.csv) · [Transições por período](reports/geourban_w001/rs_urban_transitions.csv) · [Origens em 1985 das áreas urbanas em 2025](reports/geourban_w001/rs_endpoint_origins.csv)
+Nos **497 municípios**, a área classificada como urbana passa de **146.411,65 ha (1985)** para **288.522,19 ha (2025)**: aumento líquido de **142.110,54 ha (97,06%)**. Os indicadores usam as exportações municipais processadas e auditadas, com limites IBGE 2024 fixos. As duas áreas operacionais de lagoas ficam fora desses totais.
 
-As áreas são publicadas pelo MapBiomas. O total estadual ainda não foi reconciliado com o processamento raster próprio. A origem entre extremos não é necessariamente a classe imediatamente anterior à urbanização. Não urbano não significa rural; não há inferência causal ou previsão.
+Entradas, saídas, primeira urbanização e saldo líquido são medidas distintas. O gráfico de origens usa a cobertura imediatamente anterior à primeira urbanização e o acumulado de 1986–2025. Ele não muda com o filtro anual.
 
-## Reproduzir a etapa validada
+As tabelas estaduais auxiliares publicadas na primeira etapa permanecem em `reports/geourban_w001`. Seus totais e as origens entre extremos têm escopo próprio e não substituem os indicadores municipais do explorador.
+
+## Reproduzir o processamento
 
 PowerShell, dentro deste repositório (o diretório mantém o nome geoflood-rs para preservar o trabalho):
 
@@ -24,7 +26,7 @@ python -m pip --python .venv install -r requirements-geourban.lock.txt
 .\.venv\Scripts\python.exe -m src.acquire
 .\.venv\Scripts\python.exe -m src.official_tables
 .\.venv\Scripts\python.exe -m src.boundaries
-.\.venv\Scripts\python.exe -m unittest discover -s tests -q
+.\.venv\Scripts\python.exe -m unittest tests.test_geourban tests.test_urban_trajectory tests.test_urban_pixels -q
 ```
 
 Python 3.14.5; dependências fixadas. A aquisição baixa somente tabela, legenda e limites IBGE, cerca de 27,5 MB. Hashes fixos impedem troca silenciosa da fonte. O cache fica em data/raw/geourban_w001, ignorado pelo Git. Os testes essenciais GeoUrban podem ser executados sem baixar os dados.
@@ -33,9 +35,9 @@ Python 3.14.5; dependências fixadas. A aquisição baixa somente tabela, legend
 
 Porto Alegre: área urbana de 13.653,36 ha em 1985 para 19.156,86 ha em 2025 (+40,31%). Primeira entrada urbana após 1985: 5.749,11 ha. A malha inteira está contida na grade exportada e nenhum pixel municipal foi excluído por lacuna temporal. Essas verificações avaliam consistência do processamento, não a acurácia temática do MapBiomas.
 
-O pipeline distingue primeira conversão, reentrada e saldo líquido. O domínio comum exclui pixels sem classe conhecida em qualquer um dos 41 anos. Isso pode reduzir a cobertura; quantifique essa exclusão antes de aceitar resultados estaduais.
+O pipeline distingue primeira conversão, reentrada e saldo líquido. O domínio comum exclui pixels sem classe conhecida em qualquer um dos 41 anos. A exclusão no mapa detalhado foi quantificada: 0,0176% dos pixels municipais.
 
-O acesso aos rasters exige projeto Earth Engine habilitado. No script `scripts/geourban_gee_statewide.js`, ajuste o asset da malha IBGE no seu projeto. As três exportações produzem séries municipais, origens e total estadual para reconciliação. A execução estadual ainda não foi validada de ponta a ponta.
+O acesso aos rasters exige projeto Earth Engine habilitado. No script `scripts/geourban_gee_statewide.js`, ajuste o asset da malha IBGE no seu projeto. As três exportações produzem séries municipais, origens e total estadual para reconciliação. As séries e origens estaduais passaram nas verificações internas. A reconciliação estadual independente cobre somente 1985, com resíduo de 0,49 ha (0,000335%), incluindo as áreas operacionais de lagoas.
 
 ## Qualidade e contribuição
 
@@ -43,14 +45,14 @@ O acesso aos rasters exige projeto Earth Engine habilitado. No script `scripts/g
 python -m pip --python .venv install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m ruff check .
 .\.venv\Scripts\python.exe -m ruff format --check .
-.\.venv\Scripts\python.exe -m unittest tests.test_geourban tests.test_urban_trajectory -q
+.\.venv\Scripts\python.exe -m unittest tests.test_geourban tests.test_urban_trajectory tests.test_urban_pixels -q
 ```
 
-O CI verifica lint, formatação e os oito testes GeoUrban independentes de dados locais. Os 36 testes do workspace, incluindo o legado, passaram localmente. Testes de aquisição e rasters precisam dos arquivos reais e não são substituídos por resultados simulados.
+O CI verifica lint, formatação e os 11 testes GeoUrban independentes de dados locais. Testes de aquisição e rasters precisam dos arquivos reais e não são substituídos por resultados simulados.
 
-Use uma branch por alteração e descreva no PR o problema, o resultado, a validação e as limitações. A revisão humana antecede o merge. Credenciais, `.env`, rasters e dados brutos ficam fora do Git. O `.gitignore` não remove segredos que já tenham sido commitados.
+Use uma branch por alteração e descreva no PR o problema, o resultado, a validação e as limitações. Descreva a revisão realizada sem confundir testes automatizados com aprovação humana. Credenciais, `.env`, rasters e dados brutos ficam fora do Git. O `.gitignore` não remove segredos que já tenham sido commitados.
 
-## Método previsto para o P0
+## Método
 
 - Série única da Coleção 11, 1985–2025; classe urbana 24.
 - Separar estoque anual, crescimento líquido, entradas brutas e primeira conversão. Não somar entradas anuais como se fossem pixels únicos.
@@ -82,8 +84,29 @@ Abra `explorer/index.html` no navegador, ou execute:
 python -m http.server 8768 --bind 127.0.0.1 --directory explorer
 ```
 
-Acesse http://127.0.0.1:8768. Os dados de exibição já acompanham o explorador: 497 municípios, oito regiões intermediárias e 41 anos. Filtros atualizam mapa, série, ranking e resumo. Há comparação municipal entre 1985 e o ano escolhido, reprodução temporal e origens acumuladas de 1986–2025. As origens não variam com o filtro de ano. Os mapas mostram totais municipais, não a posição dos pixels urbanizados. A comparação por pixels fica para uma próxima etapa.
+Acesse http://127.0.0.1:8768. Os dados de exibição já acompanham o explorador: 497 municípios, oito regiões intermediárias e 41 anos. Filtros atualizam mapa, série, ranking e resumo. Há comparação municipal entre 1985 e o ano escolhido, reprodução temporal e origens acumuladas de 1986–2025. As origens não variam com o filtro de ano. Os mapas municipais mostram totais, não a posição dos pixels urbanizados. Um painel separado mostra o detalhe anual por pixels onde os rasters já foram processados. Esse detalhe está disponível para os 497 municípios nos 41 anos, com zoom, deslocamento e comparação opcional com 1985. Foram verificados os 20.377 PNGs gerados a partir das nove partes da exportação estadual. A seleção também pode ser feita no próprio painel de detalhe.
 
 Os totais da tela excluem as duas áreas operacionais de lagoas, diferindo da soma estadual que as inclui. Imagens de contexto foram removidas para manter o foco na análise. O explorador funciona sem serviços de mapas externos.
 
 Para reconstruir os dados de exibição, coloque as exportações `GeoUrban_RS_series_v2.csv` e `GeoUrban_RS_origins_v4.csv`, a legenda oficial e a malha IBGE na pasta de dados utilizada pelo pipeline e execute `python -m src.build_explorer`. Os arquivos brutos continuam fora do Git.
+
+Para ampliar o detalhe por pixels, execute `scripts/geourban_gee_display_rs.js` no Earth Engine, ajustando o projeto que contém o asset `RS_union_2024`. A exportação contém 41 bandas binárias a 30 m: 1 urbano, 0 outra classe conhecida e 255 sem dados no domínio comum. Se o Earth Engine dividir o resultado, obtenha todas as partes.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.build_statewide_pixels caminho/parte1.tif caminho/parte2.tif --codes 4314902
+# Após validar a amostra, omita --codes para processar os 497 municípios.
+```
+
+O processador verifica bandas, resolução, alinhamento, domínio comum e cobertura espacial das partes. Preserva a grade original ao recortar cada município e publica o catálogo somente após processar toda a seleção. Os PNGs categóricos usam transparência fora do município. As áreas desse painel contam centros de pixels e podem diferir ligeiramente dos totais ponderados pelas bordas nas tabelas auditadas. Laranja indica urbano no ano escolhido em locais não urbanos em 1985; não representa o acumulado de primeiras conversões. Azul indica saída da classe urbana, sem comprovar demolição.
+
+Na grade de exibição, 52.537 de 298.470.433 pixels municipais (0,0176%) não possuem dados comparáveis nos 41 anos e aparecem como sem dados. Isso mede disponibilidade temporal, não acurácia da classificação. A maior diferença municipal entre contagem de centros de pixels e área ponderada pelas bordas foi 2,79 ha; em 2025, a diferença na soma dos 497 municípios foi 7,55 ha. Os indicadores principais preservam as tabelas auditadas.
+
+## Publicação
+
+O workflow `Quality and deployment` executa lint, formatação e testes. Após essas verificações passarem em um push à `main`, publica somente a pasta `explorer` no GitHub Pages. Pull requests passam pelas verificações sem disparar deploy. O código e os dados de exibição ficam no repositório. Rasters, credenciais, documentos operacionais e materiais privados de apresentação ficam fora da publicação.
+
+O site é estático: quem consulta não precisa instalar Python ou ter acesso ao Earth Engine. Reprocessar a base exige obter as fontes e executar o pipeline novamente. A coleta não roda automaticamente a cada dia.
+
+## Relação com o ODS 11
+
+A consulta histórica oferece apoio à leitura do território e ao planejamento urbano, em relação com a [meta 11.3](https://sdgs.un.org/goals/goal11). O projeto não calcula o indicador oficial 11.3.1, que também exige dados populacionais, nem demonstra impacto causal ou adoção institucional.

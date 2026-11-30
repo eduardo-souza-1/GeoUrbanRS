@@ -1,0 +1,264 @@
+{
+  "status": "passed",
+  "municipalities": 497,
+  "years": 41,
+  "png_files": 20377,
+  "png_bytes": 139498358,
+  "excluded_pixels": 52537,
+  "territory_pixels": 298470433,
+  "excluded_percent": 0.017602078528160276,
+  "max_municipal_difference_ha": [
+    2.792419014891493,
+    "4314902",
+    2024
+  ],
+  "totals": [
+    {
+      "year": 1985,
+      "display_urban_ha": 146416.22999999998,
+      "weighted_urban_ha": 146411.65287669966,
+      "difference_ha": 4.577123300317908
+    },
+    {
+      "year": 1986,
+      "display_urban_ha": 149077.53,
+      "weighted_urban_ha": 149072.8347471514,
+      "difference_ha": 4.695252848585369
+    },
+    {
+      "year": 1987,
+      "display_urban_ha": 151101.54,
+      "weighted_urban_ha": 151096.8236511069,
+      "difference_ha": 4.716348893096438
+    },
+    {
+      "year": 1988,
+      "display_urban_ha": 154339.02,
+      "weighted_urban_ha": 154334.20707386662,
+      "difference_ha": 4.812926133367
+    },
+    {
+      "year": 1989,
+      "display_urban_ha": 158646.33,
+      "weighted_urban_ha": 158641.5077156116,
+      "difference_ha": 4.822284388385015
+    },
+    {
+      "year": 1990,
+      "display_urban_ha": 161833.5,
+      "weighted_urban_ha": 161828.48513636834,
+      "difference_ha": 5.0148636316589545
+    },
+    {
+      "year": 1991,
+      "display_urban_ha": 165999.69,
+      "weighted_urban_ha": 165994.54577250095,
+      "difference_ha": 5.144227499054978
+    },
+    {
+      "year": 1992,
+      "display_urban_ha": 170017.29,
+      "weighted_urban_ha": 170012.20134391292,
+      "difference_ha": 5.0886560870858375
+    },
+    {
+      "year": 1993,
+      "display_urban_ha": 173644.91999999998,
+      "weighted_urban_ha": 173639.73266452865,
+      "difference_ha": 5.1873354713316076
+    },
+    {
+      "year": 1994,
+      "display_urban_ha": 177283.08,
+      "weighted_urban_ha": 177277.7805737976,
+      "difference_ha": 5.299426202400355
+    },
+    {
+      "year": 1995,
+      "display_urban_ha": 181393.56,
+      "weighted_urban_ha": 181388.2780312517,
+      "difference_ha": 5.281968748284271
+    },
+    {
+      "year": 1996,
+      "display_urban_ha": 184513.5,
+      "weighted_urban_ha": 184508.129214047,
+      "difference_ha": 5.370785953011364
+    },
+    {
+      "year": 1997,
+      "display_urban_ha": 188999.46,
+      "weighted_urban_ha": 188994.00645112325,
+      "difference_ha": 5.453548876743298
+    },
+    {
+      "year": 1998,
+      "display_urban_ha": 194122.62,
+      "weighted_urban_ha": 194117.19241940623,
+      "difference_ha": 5.427580593765015
+    },
+    {
+      "year": 1999,
+      "display_urban_ha": 200618.19,
+      "weighted_urban_ha": 200612.6109128051,
+      "difference_ha": 5.57908719489933
+    },
+    {
+      "year": 2000,
+      "display_urban_ha": 205565.58,
+      "weighted_urban_ha": 205559.93969762957,
+      "difference_ha": 5.6403023704187945
+    },
+    {
+      "year": 2001,
+      "display_urban_ha": 209652.3,
+      "weighted_urban_ha": 209646.5980953129,
+      "difference_ha": 5.701904687099159
+    },
+    {
+      "year": 2002,
+      "display_urban_ha": 213398.1,
+      "weighted_urban_ha": 213392.43071474714,
+      "difference_ha": 5.669285252864938
+    },
+    {
+      "year": 2003,
+      "display_urban_ha": 216962.09999999998,
+      "weighted_urban_ha": 216956.3045034216,
+      "difference_ha": 5.795496578386519
+    },
+    {
+      "year": 2004,
+      "display_urban_ha": 219884.4,
+      "weighted_urban_ha": 219878.44932541953,
+      "difference_ha": 5.9506745804683305
+    },
+    {
+      "year": 2005,
+      "display_urban_ha": 222681.15,
+      "weighted_urban_ha": 222675.2054365526,
+      "difference_ha": 5.94456344738137
+    },
+    {
+      "year": 2006,
+      "display_urban_ha": 225608.49,
+      "weighted_urban_ha": 225602.61225875968,
+      "difference_ha": 5.877741240314208
+    },
+    {
+      "year": 2007,
+      "display_urban_ha": 228106.8,
+      "weighted_urban_ha": 228100.8810639143,
+      "difference_ha": 5.9189360856835265
+    },
+    {
+      "year": 2008,
+      "display_urban_ha": 230634.27,
+      "weighted_urban_ha": 230628.30175258027,
+      "difference_ha": 5.9682474197179545
+    },
+    {
+      "year": 2009,
+      "display_urban_ha": 233251.91999999998,
+      "weighted_urban_ha": 233245.8855036525,
+      "difference_ha": 6.034496347478125
+    },
+    {
+      "year": 2010,
+      "display_urban_ha": 236486.61,
+      "weighted_urban_ha": 236480.55057336303,
+      "difference_ha": 6.05942663695896
+    },
+    {
+      "year": 2011,
+      "display_urban_ha": 240248.61,
+      "weighted_urban_ha": 240242.44378167074,
+      "difference_ha": 6.166218329250114
+    },
+    {
+      "year": 2012,
+      "display_urban_ha": 244539.63,
+      "weighted_urban_ha": 244533.4660698277,
+      "difference_ha": 6.16393017230439
+    },
+    {
+      "year": 2013,
+      "display_urban_ha": 248714.81999999998,
+      "weighted_urban_ha": 248708.6400004401,
+      "difference_ha": 6.179999559884891
+    },
+    {
+      "year": 2014,
+      "display_urban_ha": 252613.16999999998,
+      "weighted_urban_ha": 252606.94815534493,
+      "difference_ha": 6.221844655054156
+    },
+    {
+      "year": 2015,
+      "display_urban_ha": 256123.25999999998,
+      "weighted_urban_ha": 256117.0418242353,
+      "difference_ha": 6.218175764690386
+    },
+    {
+      "year": 2016,
+      "display_urban_ha": 259383.50999999998,
+      "weighted_urban_ha": 259377.03042436382,
+      "difference_ha": 6.479575636156369
+    },
+    {
+      "year": 2017,
+      "display_urban_ha": 262697.58,
+      "weighted_urban_ha": 262691.0479678158,
+      "difference_ha": 6.532032184244599
+    },
+    {
+      "year": 2018,
+      "display_urban_ha": 265928.22,
+      "weighted_urban_ha": 265921.54021383106,
+      "difference_ha": 6.67978616891196
+    },
+    {
+      "year": 2019,
+      "display_urban_ha": 268910.1,
+      "weighted_urban_ha": 268903.3800970246,
+      "difference_ha": 6.7199029753683135
+    },
+    {
+      "year": 2020,
+      "display_urban_ha": 271448.64,
+      "weighted_urban_ha": 271441.86760965973,
+      "difference_ha": 6.772390340280253
+    },
+    {
+      "year": 2021,
+      "display_urban_ha": 273878.73,
+      "weighted_urban_ha": 273871.8497062185,
+      "difference_ha": 6.88029378146166
+    },
+    {
+      "year": 2022,
+      "display_urban_ha": 276583.58999999997,
+      "weighted_urban_ha": 276576.79804899765,
+      "difference_ha": 6.791951002320275
+    },
+    {
+      "year": 2023,
+      "display_urban_ha": 279336.33,
+      "weighted_urban_ha": 279329.505334851,
+      "difference_ha": 6.824665149033535
+    },
+    {
+      "year": 2024,
+      "display_urban_ha": 284298.39,
+      "weighted_urban_ha": 284290.5871790455,
+      "difference_ha": 7.802820954530034
+    },
+    {
+      "year": 2025,
+      "display_urban_ha": 288529.74,
+      "weighted_urban_ha": 288522.1900530766,
+      "difference_ha": 7.549946923390962
+    }
+  ],
+  "method": "PNG CRC verified for all files; full 41-year domain and stock balance checks; pixel centers differ from weighted boundary statistics."
+}

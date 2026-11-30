@@ -1,7 +1,7 @@
 [tool.ruff]
 target-version = "py314"
 line-length = 100
-include = ["src/**/*.py", "tests/test_geourban.py", "tests/test_urban_trajectory.py"]
+include = ["src/**/*.py", "tests/test_geourban.py", "tests/test_urban_trajectory.py", "tests/test_urban_pixels.py"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]

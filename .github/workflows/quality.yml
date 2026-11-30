@@ -1,4 +1,4 @@
-name: Quality
+name: Quality and deployment
 on: [push, pull_request]
 permissions:
   contents: read
@@ -6,7 +6,7 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
@@ -14,4 +14,27 @@ jobs:
       - run: python -m ruff check .
       - run: python -m ruff format --check .
       - name: Testes independentes de dados locais
-        run: python -m unittest tests.test_geourban tests.test_urban_trajectory -q
+        run: python -m unittest tests.test_geourban tests.test_urban_trajectory tests.test_urban_pixels -q
+  deploy:
+    needs: quality
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: explorer
+      - name: Publicar explorador
+        id: deployment
+        uses: actions/deploy-pages@v4
